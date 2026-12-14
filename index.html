@@ -6,6 +6,7 @@
   <title>Performance Academia | Musculação, Pilates e Aulas Coletivas em Juiz de Fora – MG</title>
   <meta name="description" content="Treine sem filas, sem pressa e com acompanhamento de verdade na Performance Academia em Juiz de Fora – MG. Musculação, aulas coletivas, pilates e nutricionista." />
   <link rel="icon" type="image/png" href="public/images/logo-performance.png" />
+  <link rel="preload" as="image" href="public/images/logo-performance.png" fetchpriority="high" />
   <link rel="canonical" href="https://t2c2tech.github.io/perfornance/" />
 
   <!-- Open Graph / Social Sharing -->
@@ -66,181 +67,36 @@
   <link rel="stylesheet" href="styles.css" />
   <noscript>
     <style>
-      #barbell-preloader { display: none !important; }
+      #site-preloader { display: none !important; }
+      body.preloader-active { overflow: auto !important; }
+      body.preloader-active .hero-editorial > .relative { opacity: 1 !important; transform: none !important; }
     </style>
   </noscript>
 </head>
 <body class="preloader-active bg-surface-primary text-ink-primary antialiased selection:bg-brand-cyan selection:text-white">
 
   <!-- =========================================================
-       0. PRELOADER — BARRA OLÍMPICA (ANILHAS 25kg → 2kg)
+       0. PRELOADER — LOGO PERFORMANCE (MODO FANTASMA → CORES PLENAS)
   ========================================================== -->
   <div
-    id="barbell-preloader"
+    id="site-preloader"
     class="preloader-overlay"
     role="status"
     aria-live="polite"
     aria-label="Carregando Performance Academia"
   >
-    <div class="preloader-content">
-      <!-- Identidade da Academia -->
-      <div class="preloader-brand">
-        <img
-          src="public/images/logo-performance.png"
-          alt="Performance Academia"
-          width="40"
-          height="40"
-          class="w-10 h-10 object-contain"
-        />
-        <div class="flex flex-col leading-none text-left">
-          <span class="font-display font-bold text-lg tracking-tight text-ink-primary">Performance</span>
-          <span class="text-[0.6rem] font-semibold tracking-[0.24em] uppercase text-ink-muted mt-1">Academia</span>
-        </div>
-      </div>
-
-      <!-- Ilustração SVG da Barra Olímpica (Formato de Desenho) -->
-      <div class="preloader-stage">
-        <svg
-          class="barbell-svg"
-          viewBox="0 0 640 200"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          aria-hidden="true"
-        >
-          <!-- Sombra desenhada no chão -->
-          <ellipse id="barbell-shadow" class="barbell-shadow" cx="320" cy="176" rx="190" ry="8" fill="#0F1419" fill-opacity="0.08" />
-
-          <!-- Grupo principal da barra (permite leve assentamento fluido) -->
-          <g id="barbell-rig" class="barbell-rig">
-            <!-- Manga esquerda (Sleeve Left) -->
-            <rect x="54" y="91" width="134" height="18" rx="4" fill="#CBD5E1" stroke="#0F1419" stroke-width="2.5" stroke-linejoin="round" />
-            <line x1="60" y1="96" x2="184" y2="96" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.7" />
-            <line x1="60" y1="105" x2="184" y2="105" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" opacity="0.45" />
-
-            <!-- Manga direita (Sleeve Right) -->
-            <rect x="452" y="91" width="134" height="18" rx="4" fill="#CBD5E1" stroke="#0F1419" stroke-width="2.5" stroke-linejoin="round" />
-            <line x1="456" y1="96" x2="580" y2="96" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.7" />
-            <line x1="456" y1="105" x2="580" y2="105" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" opacity="0.45" />
-
-            <!-- Haste central da barra olímpica -->
-            <rect x="200" y="94" width="240" height="12" fill="#E2E8F0" stroke="#0F1419" stroke-width="2.5" />
-            <line x1="202" y1="97.5" x2="438" y2="97.5" stroke="#FFFFFF" stroke-width="1.5" opacity="0.8" />
-
-            <!-- Recartilhado (Knurling) em estilo desenho -->
-            <g stroke="#475569" stroke-width="1.2" stroke-linecap="round" opacity="0.75">
-              <!-- Grip esquerdo -->
-              <path d="M224 95.5L228 104.5M230 95.5L234 104.5M236 95.5L240 104.5M242 95.5L246 104.5M248 95.5L252 104.5M254 95.5L258 104.5M260 95.5L264 104.5M266 95.5L270 104.5" />
-              <!-- Grip central -->
-              <path d="M308 95.5L312 104.5M314 95.5L318 104.5M320 95.5L324 104.5M326 95.5L330 104.5" />
-              <!-- Grip direito -->
-              <path d="M370 95.5L374 104.5M376 95.5L380 104.5M382 95.5L386 104.5M388 95.5L392 104.5M394 95.5L398 104.5M400 95.5L404 104.5M406 95.5L410 104.5M412 95.5L416 104.5" />
-            </g>
-
-            <!-- Colares internos (Batentes da barra) -->
-            <rect x="188" y="86" width="12" height="28" rx="3" fill="#94A3B8" stroke="#0F1419" stroke-width="2.5" stroke-linejoin="round" />
-            <line x1="192" y1="90" x2="192" y2="110" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" opacity="0.6" />
-
-            <rect x="440" y="86" width="12" height="28" rx="3" fill="#94A3B8" stroke="#0F1419" stroke-width="2.5" stroke-linejoin="round" />
-            <line x1="444" y1="90" x2="444" y2="110" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" opacity="0.6" />
-
-            <!-- ===== ANILHA 1: 25 KG (Vermelha Olímpica) ===== -->
-            <g class="plate plate-left" data-weight="25">
-              <rect x="164" y="42" width="22" height="116" rx="5" fill="#E53935" stroke="#0F1419" stroke-width="2.5" stroke-linejoin="round" />
-              <rect x="167.5" y="46" width="4.5" height="108" rx="2" fill="#FFFFFF" opacity="0.28" />
-              <rect x="179" y="46" width="4" height="108" rx="2" fill="#0F1419" opacity="0.16" />
-              <line x1="164.5" y1="58" x2="185.5" y2="58" stroke="#0F1419" stroke-width="1.8" opacity="0.35" />
-              <line x1="164.5" y1="142" x2="185.5" y2="142" stroke="#0F1419" stroke-width="1.8" opacity="0.35" />
-            </g>
-            <g class="plate plate-right" data-weight="25">
-              <rect x="454" y="42" width="22" height="116" rx="5" fill="#E53935" stroke="#0F1419" stroke-width="2.5" stroke-linejoin="round" />
-              <rect x="457.5" y="46" width="4.5" height="108" rx="2" fill="#FFFFFF" opacity="0.28" />
-              <rect x="469" y="46" width="4" height="108" rx="2" fill="#0F1419" opacity="0.16" />
-              <line x1="454.5" y1="58" x2="475.5" y2="58" stroke="#0F1419" stroke-width="1.8" opacity="0.35" />
-              <line x1="454.5" y1="142" x2="475.5" y2="142" stroke="#0F1419" stroke-width="1.8" opacity="0.35" />
-            </g>
-
-            <!-- ===== ANILHA 2: 20 KG (Azul / Ciano Performance) ===== -->
-            <g class="plate plate-left" data-weight="20">
-              <rect x="142" y="48" width="20" height="104" rx="5" fill="#00839B" stroke="#0F1419" stroke-width="2.5" stroke-linejoin="round" />
-              <rect x="145.5" y="52" width="4" height="96" rx="2" fill="#FFFFFF" opacity="0.26" />
-              <rect x="155.5" y="52" width="3.5" height="96" rx="1.5" fill="#0F1419" opacity="0.18" />
-              <line x1="142.5" y1="63" x2="161.5" y2="63" stroke="#0F1419" stroke-width="1.6" opacity="0.35" />
-              <line x1="142.5" y1="137" x2="161.5" y2="137" stroke="#0F1419" stroke-width="1.6" opacity="0.35" />
-            </g>
-            <g class="plate plate-right" data-weight="20">
-              <rect x="478" y="48" width="20" height="104" rx="5" fill="#00839B" stroke="#0F1419" stroke-width="2.5" stroke-linejoin="round" />
-              <rect x="481.5" y="52" width="4" height="96" rx="2" fill="#FFFFFF" opacity="0.26" />
-              <rect x="491.5" y="52" width="3.5" height="96" rx="1.5" fill="#0F1419" opacity="0.18" />
-              <line x1="478.5" y1="63" x2="497.5" y2="63" stroke="#0F1419" stroke-width="1.6" opacity="0.35" />
-              <line x1="478.5" y1="137" x2="497.5" y2="137" stroke="#0F1419" stroke-width="1.6" opacity="0.35" />
-            </g>
-
-            <!-- ===== ANILHA 3: 15 KG (Amarela Olímpica) ===== -->
-            <g class="plate plate-left" data-weight="15">
-              <rect x="122" y="54" width="18" height="92" rx="4.5" fill="#F4B400" stroke="#0F1419" stroke-width="2.5" stroke-linejoin="round" />
-              <rect x="125" y="58" width="3.5" height="84" rx="1.5" fill="#FFFFFF" opacity="0.36" />
-              <rect x="134" y="58" width="3" height="84" rx="1.5" fill="#0F1419" opacity="0.14" />
-              <line x1="122.5" y1="68" x2="139.5" y2="68" stroke="#0F1419" stroke-width="1.5" opacity="0.3" />
-              <line x1="122.5" y1="132" x2="139.5" y2="132" stroke="#0F1419" stroke-width="1.5" opacity="0.3" />
-            </g>
-            <g class="plate plate-right" data-weight="15">
-              <rect x="500" y="54" width="18" height="92" rx="4.5" fill="#F4B400" stroke="#0F1419" stroke-width="2.5" stroke-linejoin="round" />
-              <rect x="503" y="58" width="3.5" height="84" rx="1.5" fill="#FFFFFF" opacity="0.36" />
-              <rect x="512" y="58" width="3" height="84" rx="1.5" fill="#0F1419" opacity="0.14" />
-              <line x1="500.5" y1="68" x2="517.5" y2="68" stroke="#0F1419" stroke-width="1.5" opacity="0.3" />
-              <line x1="500.5" y1="132" x2="517.5" y2="132" stroke="#0F1419" stroke-width="1.5" opacity="0.3" />
-            </g>
-
-            <!-- ===== ANILHA 4: 10 KG (Verde Olímpica) ===== -->
-            <g class="plate plate-left" data-weight="10">
-              <rect x="104" y="60" width="16" height="80" rx="4" fill="#16A34A" stroke="#0F1419" stroke-width="2.5" stroke-linejoin="round" />
-              <rect x="107" y="64" width="3" height="72" rx="1.5" fill="#FFFFFF" opacity="0.28" />
-              <rect x="114.5" y="64" width="2.8" height="72" rx="1.2" fill="#0F1419" opacity="0.16" />
-            </g>
-            <g class="plate plate-right" data-weight="10">
-              <rect x="520" y="60" width="16" height="80" rx="4" fill="#16A34A" stroke="#0F1419" stroke-width="2.5" stroke-linejoin="round" />
-              <rect x="523" y="64" width="3" height="72" rx="1.5" fill="#FFFFFF" opacity="0.28" />
-              <rect x="530.5" y="64" width="2.8" height="72" rx="1.2" fill="#0F1419" opacity="0.16" />
-            </g>
-
-            <!-- ===== ANILHA 5: 5 KG (Branca Olímpica) ===== -->
-            <g class="plate plate-left" data-weight="5">
-              <rect x="88" y="68" width="14" height="64" rx="3.5" fill="#FFFFFF" stroke="#0F1419" stroke-width="2.5" stroke-linejoin="round" />
-              <rect x="97" y="71.5" width="2.5" height="57" rx="1" fill="#94A3B8" opacity="0.4" />
-            </g>
-            <g class="plate plate-right" data-weight="5">
-              <rect x="538" y="68" width="14" height="64" rx="3.5" fill="#FFFFFF" stroke="#0F1419" stroke-width="2.5" stroke-linejoin="round" />
-              <rect x="547" y="71.5" width="2.5" height="57" rx="1" fill="#94A3B8" opacity="0.4" />
-            </g>
-
-            <!-- ===== ANILHA 6: 2 KG (Laranja Performance) ===== -->
-            <g class="plate plate-left" data-weight="2">
-              <rect x="74" y="76" width="12" height="48" rx="3" fill="#FF6B00" stroke="#0F1419" stroke-width="2.5" stroke-linejoin="round" />
-              <rect x="76.5" y="79" width="2.5" height="42" rx="1" fill="#FFFFFF" opacity="0.32" />
-            </g>
-            <g class="plate plate-right" data-weight="2">
-              <rect x="554" y="76" width="12" height="48" rx="3" fill="#FF6B00" stroke="#0F1419" stroke-width="2.5" stroke-linejoin="round" />
-              <rect x="556.5" y="79" width="2.5" height="42" rx="1" fill="#FFFFFF" opacity="0.32" />
-            </g>
-          </g>
-        </svg>
-      </div>
-
-      <!-- Indicador de progresso por anilha (25kg → 2kg) -->
-      <div class="preloader-weights" aria-hidden="true">
-        <span class="weight-pill" data-pill="25">25kg</span>
-        <span class="weight-pill" data-pill="20">20kg</span>
-        <span class="weight-pill" data-pill="15">15kg</span>
-        <span class="weight-pill" data-pill="10">10kg</span>
-        <span class="weight-pill" data-pill="5">5kg</span>
-        <span class="weight-pill" data-pill="2">2kg</span>
-      </div>
-
-      <!-- Status e Porcentagem -->
-      <div class="preloader-meta">
-        <span id="preloader-status" class="preloader-status-text">Montando a barra...</span>
-        <span id="preloader-percent" class="preloader-percent font-display">0%</span>
-      </div>
+    <div class="preloader-logo-stage">
+      <img
+        id="preloader-logo"
+        src="public/images/logo-performance.png"
+        alt="Performance Academia"
+        width="240"
+        height="240"
+        fetchpriority="high"
+        decoding="sync"
+        class="preloader-logo"
+      />
+      <span class="sr-only">Carregando Performance Academia...</span>
     </div>
   </div>
 

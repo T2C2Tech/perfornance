@@ -1,33 +1,47 @@
-// Performance Academia — Preloader Barra Olímpica & Interações essenciais
+// Performance Academia — Preloader Logo & Interações essenciais
 document.addEventListener('DOMContentLoaded', () => {
-  // 0. Preloader — Barra Olímpica (Anilhas de 25kg até 2kg)
-  const preloader = document.getElementById('barbell-preloader');
+  // 0. Preloader — Logo Performance (Modo Fantasma → Cores Plenas)
+  const preloader = document.getElementById('site-preloader');
   if (preloader) {
-    const weights = [25, 20, 15, 10, 5, 2];
-    const percentEl = document.getElementById('preloader-percent');
-    const statusEl = document.getElementById('preloader-status');
-    const rigEl = document.getElementById('barbell-rig');
-    const shadowEl = document.getElementById('barbell-shadow');
+    const logoEl = document.getElementById('preloader-logo');
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    const MIN_DURATION_MS = 4000;
+    const FALLBACK_LOAD_MS = 6000;
+    const startTime = performance.now();
+
     let pageLoaded = document.readyState === 'complete';
-    let sequenceDone = false;
     let dismissed = false;
+    let rafId = null;
+
+    const applyProgress = (rawProgress) => {
+      const p = Math.max(0, Math.min(1, rawProgress));
+      if (logoEl) {
+        const opacity = 0.1 + 0.9 * p;
+        const scale = 0.7 + 0.3 * (1 - Math.pow(1 - p, 1.35));
+
+        logoEl.style.opacity = opacity.toFixed(3);
+        logoEl.style.transform = `scale(${scale.toFixed(4)})`;
+      }
+    };
 
     const dismissPreloader = () => {
       if (dismissed) return;
       dismissed = true;
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
       preloader.classList.add('is-hidden');
       document.body.classList.remove('preloader-active');
       window.setTimeout(() => {
         preloader.style.display = 'none';
-      }, 480);
+      }, prefersReducedMotion ? 50 : 1300);
     };
 
-    const tryDismiss = () => {
-      if (sequenceDone && pageLoaded) {
-        window.setTimeout(dismissPreloader, 340);
-      }
+    const scheduleReducedDismiss = () => {
+      const remaining = Math.max(0, MIN_DURATION_MS - (performance.now() - startTime));
+      window.setTimeout(dismissPreloader, remaining + 220);
     };
 
     if (!pageLoaded) {
@@ -35,74 +49,89 @@ document.addEventListener('DOMContentLoaded', () => {
         'load',
         () => {
           pageLoaded = true;
-          tryDismiss();
+          if (prefersReducedMotion) {
+            scheduleReducedDismiss();
+          }
         },
         { once: true }
       );
     }
 
+    // Garantia de fechamento caso algum recurso externo demore
+    window.setTimeout(() => {
+      pageLoaded = true;
+      if (prefersReducedMotion) {
+        scheduleReducedDismiss();
+      }
+    }, FALLBACK_LOAD_MS);
+
     if (prefersReducedMotion) {
-      weights.forEach((w) => {
-        preloader.querySelectorAll(`.plate[data-weight="${w}"]`).forEach((el) => el.classList.add('is-loaded'));
-        const pill = preloader.querySelector(`.weight-pill[data-pill="${w}"]`);
-        if (pill) pill.classList.add('is-active');
-      });
-      if (percentEl) percentEl.textContent = '100%';
-      if (statusEl) statusEl.textContent = 'Barra pronta!';
-      sequenceDone = true;
-      window.setTimeout(dismissPreloader, 250);
+      applyProgress(1);
+      if (pageLoaded) {
+        scheduleReducedDismiss();
+      }
     } else {
-      const stepDelayMs = 240;
-      const initialDelayMs = 120;
+      const eagerImages = Array.from(document.images).filter((img) => img.loading !== 'lazy');
+      const totalAssets = eagerImages.length + 1; // +1 para fontes web
+      let completedAssets = 0;
+      let assetProgress = 0;
 
-      weights.forEach((weight, index) => {
-        window.setTimeout(() => {
-          // Encaixa o par de anilhas (esquerda e direita) na barra
-          preloader
-            .querySelectorAll(`.plate[data-weight="${weight}"]`)
-            .forEach((el) => el.classList.add('is-loaded'));
+      const markAssetDone = () => {
+        completedAssets += 1;
+        assetProgress = Math.min(1, completedAssets / totalAssets);
+      };
 
-          // Ativa o marcador correspondente (25kg → 2kg)
-          const pill = preloader.querySelector(`.weight-pill[data-pill="${weight}"]`);
-          if (pill) pill.classList.add('is-active');
-
-          // Leve assentamento fluido da barra ao receber a anilha
-          if (rigEl) {
-            rigEl.classList.remove('is-nudging');
-            void rigEl.getBoundingClientRect();
-            rigEl.classList.add('is-nudging');
-          }
-
-          // Atualiza progresso e sombra proporcional ao carregamento
-          const progress = (index + 1) / weights.length;
-          const pct = Math.round(progress * 100);
-
-          if (shadowEl) {
-            const scaleX = 0.68 + progress * 0.34;
-            const opacity = 0.08 + progress * 0.06;
-            shadowEl.style.transform = `scaleX(${scaleX.toFixed(2)})`;
-            shadowEl.setAttribute('fill-opacity', opacity.toFixed(2));
-          }
-
-          if (percentEl) percentEl.textContent = `${pct}%`;
-          if (statusEl) {
-            statusEl.textContent =
-              index === weights.length - 1
-                ? 'Barra pronta!'
-                : `Encaixando anilha ${weight}kg...`;
-          }
-
-          // Final da sequência (após encaixar as anilhas de 2kg)
-          if (index === weights.length - 1) {
-            window.setTimeout(() => {
-              sequenceDone = true;
-              tryDismiss();
-              // Garantia de fechamento caso algum recurso externo demore
-              window.setTimeout(dismissPreloader, 1500);
-            }, 360);
-          }
-        }, initialDelayMs + index * stepDelayMs);
+      eagerImages.forEach((img) => {
+        if (img.complete) {
+          markAssetDone();
+        } else {
+          img.addEventListener('load', markAssetDone, { once: true });
+          img.addEventListener('error', markAssetDone, { once: true });
+        }
       });
+
+      const fontsReady =
+        document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+      fontsReady.then(markAssetDone, markAssetDone);
+
+      let lastTime = startTime;
+      let displayProgress = 0;
+      let finishing = false;
+
+      applyProgress(0);
+
+      const tick = (now) => {
+        const elapsed = now - startTime;
+        const dt = Math.min(50, Math.max(0, now - lastTime));
+        lastTime = now;
+
+        const timeCap = Math.min(1, elapsed / MIN_DURATION_MS);
+        let effectiveTarget;
+
+        if (!pageLoaded) {
+          const trickle = 0.88 * (1 - Math.exp(-elapsed / 2400));
+          const rawLoadTarget = Math.min(0.9, Math.max(0.08 + assetProgress * 0.82, trickle));
+          effectiveTarget = Math.min(timeCap, rawLoadTarget);
+        } else {
+          effectiveTarget = timeCap;
+        }
+
+        const nextProgress =
+          displayProgress + (effectiveTarget - displayProgress) * Math.min(1, dt * 0.008);
+        displayProgress = Math.max(displayProgress, nextProgress);
+        applyProgress(displayProgress);
+
+        if (!finishing && pageLoaded && elapsed >= MIN_DURATION_MS && displayProgress >= 0.99) {
+          finishing = true;
+          applyProgress(1);
+          window.setTimeout(dismissPreloader, 120);
+          return;
+        }
+
+        rafId = window.requestAnimationFrame(tick);
+      };
+
+      rafId = window.requestAnimationFrame(tick);
     }
   }
 
