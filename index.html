@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Performance Academia | Musculação, Pilates e Aulas Coletivas em Juiz de Fora – MG</title>
+  <meta name="description" content="Treine sem filas, sem pressa e com acompanhamento de verdade na Performance Academia em Juiz de Fora – MG. Musculação, aulas coletivas, pilates e nutricionista." />
+  <link rel="icon" type="image/png" href="public/images/logo-performance.png" />
+  <link rel="canonical" href="https://t2c2tech.github.io/perfornance/" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="Performance Academia | Musculação, Pilates e Aulas Coletivas em Juiz de Fora – MG" />
+  <meta property="og:description" content="Treine sem filas, sem pressa e com acompanhamento de verdade na Performance Academia em Juiz de Fora – MG. Musculação, aulas coletivas, pilates e nutricionista." />
+  <meta property="og:url" content="https://t2c2tech.github.io/perfornance/" />
+  <meta property="og:image" content="https://t2c2tech.github.io/perfornance/public/images/hero-fachada.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              cyan: '#00839B',
+              'cyan-hover': '#006B7F',
+              'cyan-bright': '#00B4D8',
+              'cyan-soft': '#E6F7FA',
+              orange: '#FF6B00',
+              'orange-hover': '#E55A00',
+              'orange-text': '#C2410C',
+            },
+            ink: {
+              primary: '#0F1419',
+              secondary: '#475569',
+              muted: '#64748B',
+            },
+            surface: {
+              primary: '#F8FAFC',
+              card: '#FFFFFF',
+              subtle: '#F1F5F9',
+              dark: '#0F1419',
+              'dark-card': '#182028',
+            }
+          },
+          fontFamily: {
+            display: ['Chakra Petch', 'sans-serif'],
+            body: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          maxWidth: {
+            site: '1200px',
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+  <noscript>
+    <style>
+      #barbell-preloader { display: none !important; }
+    </style>
+  </noscript>
+</head>
+<body class="preloader-active bg-surface-primary text-ink-primary antialiased selection:bg-brand-cyan selection:text-white">
+
+  <!-- =========================================================
+       0. PRELOADER — BARRA OLÍMPICA (ANILHAS 25kg → 2kg)
+  ========================================================== -->
+  <div
+    id="barbell-preloader"
+    class="preloader-overlay"
+    role="status"
+    aria-live="polite"
+    aria-label="Carregando Performance Academia"
+  >
+    <div class="preloader-content">
+      <!-- Identidade da Academia -->
+      <div class="preloader-brand">
+        <img
+          src="public/images/logo-performance.png"
+          alt="Performance Academia"
+          width="40"
+          height="40"
+          class="w-10 h-10 object-contain"
+        />
+        <div class="flex flex-col leading-none text-left">
+          <span class="font-display font-bold text-lg tracking-tight text-ink-primary">Performance</span>
+          <span class="text-[0.6rem] font-semibold tracking-[0.24em] uppercase text-ink-muted mt-1">Academia</span>
+        </div>
+      </div>
+
+      <!-- Ilustração SVG da Barra Olímpica (Formato de Desenho) -->
+      <div class="preloader-stage">
+        <svg
+          class="barbell-svg"
+          viewBox="0 0 640 200"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <!-- Sombra desenhada no chão -->
+          <ellipse id="barbell-shadow" class="barbell-shadow" cx="320" cy="176" rx="190" ry="8" fill="#0F1419" fill-opacity="0.08" />
+
+          <!-- Grupo principal da barra (permite leve assentamento fluido) -->
+          <g id="barbell-rig" class="barbell-rig">
+            <!-- Manga esquerda (Sleeve Left) -->
+            <rect x="54" y="91" width="134" height="18" rx="4" fill="#CBD5E1" stroke="#0F1419" stroke-width="2.5" stroke-linejoin="round" />
+            <line x1="60" y1="96" x2="184" y2="96" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.7" />
+            <line x1="60" y1="105" x2="184" y2="105" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" opacity="0.45" />
+
+            <!-- Manga direita (Sleeve Right) -->
+            <rect x="452" y="91" width="134" height="18" rx="4" fill="#CBD5E1" stroke="#0F1419" stroke-width="2.5" stroke-linejoin="round" />
+            <line x1="456" y1="96" x2="580" y2="96" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.7" />
+            <line x1="456" y1="105" x2="580" y2="105" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" opacity="0.45" />
+
+            <!-- Haste central da barra olímpica -->
+            <rect x="200" y="94" width="240" height="12" fill="#E2E8F0" stroke="#0F1419" stroke-width="2.5" />
+            <line x1="202" y1="97.5" x2="438" y2="97.5" stroke="#FFFFFF" stroke-width="1.5" opacity="0.8" />
+
+            <!-- Recartilhado (Knurling) em estilo desenho -->
+            <g stroke="#475569" stroke-width="1.2" stroke-linecap="round" opacity="0.75">
+              <!-- Grip esquerdo -->
+              <path d="M224 95.5L228 104.5M230 95.5L234 104.5M236 95.5L240 104.5M242 95.5L246 104.5M248 95.5L252 104.5M254 95.5L258 104.5M260 95.5L264 104.5M266 95.5L270 104.5" />
+              <!-- Grip central -->
+              <path d="M308 95.5L312 104.5M314 95.5L318 104.5M320 95.5L324 104.5M326 95.5L330 104.5" />
+              <!-- Grip direito -->
+              <path d="M370 95.5L374 104.5M376 95.5L380 104.5M382 95.5L386 104.5M388 95.5L392 104.5M394 95.5L398 104.5M400 95.5L404 104.5M406 95.5L410 104.5M412 95.5L416 104.5" />
+            </g>
+
+            <!-- Colares internos (Batentes da barra) -->
+            <rect x="188" y="86" width="12" height="28" rx="3" fill="#94A3B8" stroke="#0F1419" stroke-width="2.5" stroke-linejoin="round" />
+            <line x1="192" y1="90" x2="192" y2="110" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" opacity="0.6" />
+
+            <rect x="440" y="86" width="12" height="28" rx="3" fill="#94A3B8" stroke="#0F1419" stroke-width="2.5" stroke-linejoin="round" />
+            <line x1="444" y1="90" x2="444" y2="110" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" opacity="0.6" />
+
+            <!-- ===== ANILHA 1: 25 KG (Vermelha Olímpica) ===== -->
+            <g class="plate plate-left" data-weight="25">
+              <rect x="164" y="42" width="22" height="116" rx="5" fill="#E53935" stroke="#0F1419" stroke-width="2.5" stroke-linejoin="round" />
+              <rect x="167.5" y="46" width="4.5" height="108" rx="2" fill="#FFFFFF" opacity="0.28" />
+              <rect x="179" y="46" width="4" height="108" rx="2" fill="#0F1419" opacity="0.16" />
+              <line x1="164.5" y1="58" x2="185.5" y2="58" stroke="#0F1419" stroke-width="1.8" opacity="0.35" />
+              <line x1="164.5" y1="142" x2="185.5" y2="142" stroke="#0F1419" stroke-width="1.8" opacity="0.35" />
+            </g>
+            <g class="plate plate-right" data-weight="25">
+              <rect x="454" y="42" width="22" height="116" rx="5" fill="#E53935" stroke="#0F1419" stroke-width="2.5" stroke-linejoin="round" />
+              <rect x="457.5" y="46" width="4.5" height="108" rx="2" fill="#FFFFFF" opacity="0.28" />
+              <rect x="469" y="46" width="4" height="108" rx="2" fill="#0F1419" opacity="0.16" />
+              <line x1="454.5" y1="58" x2="475.5" y2="58" stroke="#0F1419" stroke-width="1.8" opacity="0.35" />
+              <line x1="454.5" y1="142" x2="475.5" y2="142" stroke="#0F1419" stroke-width="1.8" opacity="0.35" />
+            </g>
+
+            <!-- ===== ANILHA 2: 20 KG (Azul / Ciano Performance) ===== -->
+            <g class="plate plate-left" data-weight="20">
+              <rect x="142" y="48" width="20" height="104" rx="5" fill="#00839B" stroke="#0F1419" stroke-width="2.5" stroke-linejoin="round" />
+              <rect x="145.5" y="52" width="4" height="96" rx="2" fill="#FFFFFF" opacity="0.26" />
+              <rect x="155.5" y="52" width="3.5" height="96" rx="1.5" fill="#0F1419" opacity="0.18" />
+              <line x1="142.5" y1="63" x2="161.5" y2="63" stroke="#0F1419" stroke-width="1.6" opacity="0.35" />
+              <line x1="142.5" y1="137" x2="161.5" y2="137" stroke="#0F1419" stroke-width="1.6" opacity="0.35" />
+            </g>
+            <g class="plate plate-right" data-weight="20">
+              <rect x="478" y="48" width="20" height="104" rx="5" fill="#00839B" stroke="#0F1419" stroke-width="2.5" stroke-linejoin="round" />
+              <rect x="481.5" y="52" width="4" height="96" rx="2" fill="#FFFFFF" opacity="0.26" />
+              <rect x="491.5" y="52" width="3.5" height="96" rx="1.5" fill="#0F1419" opacity="0.18" />
+              <line x1="478.5" y1="63" x2="497.5" y2="63" stroke="#0F1419" stroke-width="1.6" opacity="0.35" />
+              <line x1="478.5" y1="137" x2="497.5" y2="137" stroke="#0F1419" stroke-width="1.6" opacity="0.35" />
+            </g>
+
+            <!-- ===== ANILHA 3: 15 KG (Amarela Olímpica) ===== -->
+            <g class="plate plate-left" data-weight="15">
+              <rect x="122" y="54" width="18" height="92" rx="4.5" fill="#F4B400" stroke="#0F1419" stroke-width="2.5" stroke-linejoin="round" />
+              <rect x="125" y="58" width="3.5" height="84" rx="1.5" fill="#FFFFFF" opacity="0.36" />
+              <rect x="134" y="58" width="3" height="84" rx="1.5" fill="#0F1419" opacity="0.14" />
+              <line x1="122.5" y1="68" x2="139.5" y2="68" stroke="#0F1419" stroke-width="1.5" opacity="0.3" />
+              <line x1="122.5" y1="132" x2="139.5" y2="132" stroke="#0F1419" stroke-width="1.5" opacity="0.3" />
+            </g>
+            <g class="plate plate-right" data-weight="15">
+              <rect x="500" y="54" width="18" height="92" rx="4.5" fill="#F4B400" stroke="#0F1419" stroke-width="2.5" stroke-linejoin="round" />
+              <rect x="503" y="58" width="3.5" height="84" rx="1.5" fill="#FFFFFF" opacity="0.36" />
+              <rect x="512" y="58" width="3" height="84" rx="1.5" fill="#0F1419" opacity="0.14" />
+              <line x1="500.5" y1="68" x2="517.5" y2="68" stroke="#0F1419" stroke-width="1.5" opacity="0.3" />
+              <line x1="500.5" y1="132" x2="517.5" y2="132" stroke="#0F1419" stroke-width="1.5" opacity="0.3" />
+            </g>
+
+            <!-- ===== ANILHA 4: 10 KG (Verde Olímpica) ===== -->
+            <g class="plate plate-left" data-weight="10">
+              <rect x="104" y="60" width="16" height="80" rx="4" fill="#16A34A" stroke="#0F1419" stroke-width="2.5" stroke-linejoin="round" />
+              <rect x="107" y="64" width="3" height="72" rx="1.5" fill="#FFFFFF" opacity="0.28" />
+              <rect x="114.5" y="64" width="2.8" height="72" rx="1.2" fill="#0F1419" opacity="0.16" />
+            </g>
+            <g class="plate plate-right" data-weight="10">
+              <rect x="520" y="60" width="16" height="80" rx="4" fill="#16A34A" stroke="#0F1419" stroke-width="2.5" stroke-linejoin="round" />
+              <rect x="523" y="64" width="3" height="72" rx="1.5" fill="#FFFFFF" opacity="0.28" />
+              <rect x="530.5" y="64" width="2.8" height="72" rx="1.2" fill="#0F1419" opacity="0.16" />
+            </g>
+
+            <!-- ===== ANILHA 5: 5 KG (Branca Olímpica) ===== -->
+            <g class="plate plate-left" data-weight="5">
+              <rect x="88" y="68" width="14" height="64" rx="3.5" fill="#FFFFFF" stroke="#0F1419" stroke-width="2.5" stroke-linejoin="round" />
+              <rect x="97" y="71.5" width="2.5" height="57" rx="1" fill="#94A3B8" opacity="0.4" />
+            </g>
+            <g class="plate plate-right" data-weight="5">
+              <rect x="538" y="68" width="14" height="64" rx="3.5" fill="#FFFFFF" stroke="#0F1419" stroke-width="2.5" stroke-linejoin="round" />
+              <rect x="547" y="71.5" width="2.5" height="57" rx="1" fill="#94A3B8" opacity="0.4" />
+            </g>
+
+            <!-- ===== ANILHA 6: 2 KG (Laranja Performance) ===== -->
+            <g class="plate plate-left" data-weight="2">
+              <rect x="74" y="76" width="12" height="48" rx="3" fill="#FF6B00" stroke="#0F1419" stroke-width="2.5" stroke-linejoin="round" />
+              <rect x="76.5" y="79" width="2.5" height="42" rx="1" fill="#FFFFFF" opacity="0.32" />
+            </g>
+            <g class="plate plate-right" data-weight="2">
+              <rect x="554" y="76" width="12" height="48" rx="3" fill="#FF6B00" stroke="#0F1419" stroke-width="2.5" stroke-linejoin="round" />
+              <rect x="556.5" y="79" width="2.5" height="42" rx="1" fill="#FFFFFF" opacity="0.32" />
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Indicador de progresso por anilha (25kg → 2kg) -->
+      <div class="preloader-weights" aria-hidden="true">
+        <span class="weight-pill" data-pill="25">25kg</span>
+        <span class="weight-pill" data-pill="20">20kg</span>
+        <span class="weight-pill" data-pill="15">15kg</span>
+        <span class="weight-pill" data-pill="10">10kg</span>
+        <span class="weight-pill" data-pill="5">5kg</span>
+        <span class="weight-pill" data-pill="2">2kg</span>
+      </div>
+
+      <!-- Status e Porcentagem -->
+      <div class="preloader-meta">
+        <span id="preloader-status" class="preloader-status-text">Montando a barra...</span>
+        <span id="preloader-percent" class="preloader-percent font-display">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       1. HEADER EDITORIAL (Logo | Links Uppercase | CTA)
+  ========================================================== -->
+  <header id="site-header" class="topbar sticky top-0 z-50">
+    <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+    <div class="topbar-inner max-w-site mx-auto px-6 h-[74px] flex items-center justify-between gap-4">
+      <!-- Brand -->
+      <a href="#inicio" class="flex items-center gap-3 focus:outline-none">
+        <img
+          src="public/images/logo-performance.png"
+          alt="Logotipo Performance Academia"
+          width="44"
+          height="44"
+          class="w-11 h-11 object-contain shrink-0"
+        />
+        <span class="flex flex-col leading-none">
+          <span class="font-display font-bold text-lg sm:text-xl tracking-tight text-ink-primary">Performance</span>
+          <span class="text-[0.62rem] font-semibold tracking-[0.24em] uppercase text-ink-muted mt-1">Academia • Juiz de Fora</span>
+        </span>
+      </a>
+
+      <!-- Desktop Nav (Uppercase Tracked como na referência) -->
+      <nav class="hidden lg:flex items-center gap-7" aria-label="Navegação principal">
+        <a href="#inicio" class="nav-link is-active text-xs font-semibold uppercase tracking-[0.14em]">Início</a>
+        <a href="#modalidades" class="nav-link text-xs font-semibold uppercase tracking-[0.14em]">Modalidades</a>
+        <a href="#agenda" class="nav-link text-xs font-semibold uppercase tracking-[0.14em]">Horários</a>
+        <a href="#diferenciais" class="nav-link text-xs font-semibold uppercase tracking-[0.14em]">Diferenciais</a>
+        <a href="#como-funciona" class="nav-link text-xs font-semibold uppercase tracking-[0.14em]">Como Funciona</a>
+        <a href="#duvidas" class="nav-link text-xs font-semibold uppercase tracking-[0.14em]">Dúvidas</a>
+      </nav>
+
+      <!-- Desktop CTA -->
+      <div class="hidden md:flex items-center">
+        <!-- [PLACEHOLDER]: Substituir 5532999999999 pelo número real do WhatsApp -->
+        <a
+          href="https://wa.me/5532999999999?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20aula%20experimental%20na%20Performance%20Academia."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-cyan inline-flex items-center gap-2 px-5 py-2.5 text-xs"
+        >
+          Agendar Aula
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        class="lg:hidden inline-flex items-center justify-center p-2 rounded-md text-ink-primary hover:bg-surface-subtle"
+        aria-label="Abrir menu de navegação"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-6 py-4 space-y-3 shadow-lg">
+      <a href="#inicio" class="block py-2 text-xs font-semibold uppercase tracking-[0.14em] text-brand-cyan">Início</a>
+      <a href="#modalidades" class="block py-2 text-xs font-semibold uppercase tracking-[0.14em] text-ink-secondary hover:text-brand-cyan">Modalidades</a>
+      <a href="#agenda" class="block py-2 text-xs font-semibold uppercase tracking-[0.14em] text-ink-secondary hover:text-brand-cyan">Horários</a>
+      <a href="#diferenciais" class="block py-2 text-xs font-semibold uppercase tracking-[0.14em] text-ink-secondary hover:text-brand-cyan">Diferenciais</a>
+      <a href="#como-funciona" class="block py-2 text-xs font-semibold uppercase tracking-[0.14em] text-ink-secondary hover:text-brand-cyan">Como Funciona</a>
+      <a href="#duvidas" class="block py-2 text-xs font-semibold uppercase tracking-[0.14em] text-ink-secondary hover:text-brand-cyan">Dúvidas</a>
+      <a
+        href="https://wa.me/5532999999999?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20aula%20experimental%20na%20Performance%20Academia."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-primary w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-xs mt-2"
+      >
+        Agendar Aula Experimental →
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         2. HERO EDITORIAL FULL-BLEED (Hero + Menu = 100% Viewport)
+    ========================================================== -->
+    <section id="inicio" class="hero-editorial overflow-hidden border-b border-slate-200 flex items-center">
+      <!-- Clipe Cinematográfico em Frames (Canvas HD + Fallback Instantâneo) -->
+      <div class="hero-cinema" aria-hidden="true">
+        <img
+          id="hero-cinema-source"
+          src="public/images/hero-fachada.jpg"
+          alt="Fachada da Performance Academia em Juiz de Fora"
+          width="1024"
+          height="1024"
+          fetchpriority="high"
+          decoding="async"
+          class="hero-cinema-fallback"
+        />
+        <canvas id="hero-cinema-canvas" class="hero-cinema-canvas"></canvas>
+        <div class="hero-cinema-vignette"></div>
+      </div>
+      <!-- Gradient Scrim for Left Readability -->
+      <div class="hero-scrim absolute inset-0" aria-hidden="true"></div>
+
+      <div class="relative z-10 max-w-site mx-auto px-6 py-12 lg:py-16 w-full">
+        <div class="max-w-xl">
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-ink-secondary mb-4">
+            CORPO FORTE. MENTE LEVE. <span class="text-brand-cyan">JUIZ DE FORA • MG</span>
+          </p>
+
+          <h1 class="font-display font-bold uppercase text-[clamp(2.75rem,6vw,4.5rem)] leading-[0.96] tracking-[-0.02em] text-ink-primary mb-6">
+            TREINE<br />
+            SEM FILAS.<br />
+            <span class="text-brand-cyan">VIVA MELHOR.</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-ink-secondary leading-relaxed max-w-[46ch] mb-8">
+            Na Performance Academia, você cuida da saúde, ganha disposição e busca seus resultados em um espaço organizado e acolhedor — com musculação, aulas coletivas, pilates e nutricionista no mesmo lugar.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 mb-6">
+            <a
+              href="https://wa.me/5532999999999?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20aula%20experimental%20na%20Performance%20Academia."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary inline-flex items-center justify-center gap-3 px-7 py-4 text-xs sm:text-sm"
+            >
+              Agendar Aula Experimental
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold uppercase tracking-[0.1em] text-ink-secondary pt-2">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-brand-orange" aria-hidden="true"></span>
+              Ambiente exclusivo, sem superlotação
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-brand-cyan" aria-hidden="true"></span>
+              Horários flexíveis
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. MODALIDADES (Signature Programs Cards com Badge Circular)
+    ========================================================== -->
+    <section id="modalidades" class="py-16 lg:py-24 bg-surface-primary">
+      <div class="max-w-site mx-auto px-6">
+        <!-- Section Header Split -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+          <div>
+            <div class="flex items-center gap-3 mb-2">
+              <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-cyan">Tudo no mesmo lugar</span>
+              <span class="h-[1px] w-12 bg-brand-cyan/40" aria-hidden="true"></span>
+            </div>
+            <h2 class="font-display font-bold text-[clamp(1.85rem,3.2vw,2.5rem)] leading-tight text-ink-primary">
+              Modalidades Pensadas Para Você
+            </h2>
+          </div>
+
+          <a
+            href="https://wa.me/5532999999999?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20as%20modalidades%20da%20Performance%20Academia."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-ink-primary hover:text-brand-cyan transition-colors"
+          >
+            Agendar Visita <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <!-- 4 Editorial Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Card 1: Musculação -->
+          <article class="program-card program-card-interactive overflow-hidden flex flex-col" data-reveal data-reveal-delay="0">
+            <div class="relative aspect-[4/3] bg-surface-subtle">
+              <div class="program-card-media w-full h-full overflow-hidden">
+                <img
+                  src="public/images/infra-musculacao.jpg"
+                  alt="Aparelhos modernos de musculação na Performance Academia"
+                  width="800"
+                  height="600"
+                  loading="lazy"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <!-- Floating Circular Icon Badge -->
+              <span class="program-card-badge absolute -bottom-6 left-1/2 -translate-x-1/2 w-12 h-12 rounded-full bg-brand-cyan text-white border-4 border-white shadow-md flex items-center justify-center" aria-hidden="true">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6.5 7v10M17.5 7v10M3.5 9v6M20.5 9v6M6.5 12h11"/>
+                </svg>
+              </span>
+            </div>
+            <div class="pt-10 pb-6 px-6 text-center flex flex-col flex-1">
+              <h3 class="font-display font-bold uppercase tracking-wide text-lg text-ink-primary mb-2">Musculação</h3>
+              <p class="text-sm text-ink-secondary leading-relaxed mb-6 flex-1">
+                Aparelhos modernos e bem cuidados para treinos de força, hipertrofia, emagrecimento ou condicionamento, com professores presentes no salão.
+              </p>
+              <a
+                href="https://wa.me/5532999999999?text=Ol%C3%A1!%20Quero%20agendar%20uma%20aula%20experimental%20de%20Muscula%C3%A7%C3%A3o."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="card-link-arrow inline-flex items-center justify-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-brand-cyan hover:text-brand-cyan-hover"
+              >
+                Conhecer <span class="arrow-glyph" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 2: Aulas Coletivas -->
+          <article class="program-card program-card-interactive overflow-hidden flex flex-col" data-reveal data-reveal-delay="80">
+            <div class="relative aspect-[4/3] bg-surface-subtle">
+              <div class="program-card-media w-full h-full overflow-hidden">
+                <img
+                  src="public/images/modalidade-coletiva.jpg"
+                  alt="Pequeno grupo animado em aula coletiva na Performance Academia"
+                  width="800"
+                  height="600"
+                  loading="lazy"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <span class="program-card-badge absolute -bottom-6 left-1/2 -translate-x-1/2 w-12 h-12 rounded-full bg-brand-orange text-ink-primary border-4 border-white shadow-md flex items-center justify-center" aria-hidden="true">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                </svg>
+              </span>
+            </div>
+            <div class="pt-10 pb-6 px-6 text-center flex flex-col flex-1">
+              <h3 class="font-display font-bold uppercase tracking-wide text-lg text-ink-primary mb-2">Aulas Coletivas</h3>
+              <p class="text-sm text-ink-secondary leading-relaxed mb-6 flex-1">
+                Treinos em grupo com energia lá em cima, conduzidos por professores que respeitam o ritmo de cada aluno para manter a constância.
+              </p>
+              <a
+                href="https://wa.me/5532999999999?text=Ol%C3%A1!%20Quero%20agendar%20uma%20aula%20experimental%20de%20Aulas%20Coletivas."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="card-link-arrow inline-flex items-center justify-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-brand-orange-text hover:text-brand-cyan"
+              >
+                Conhecer <span class="arrow-glyph" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 3: Pilates -->
+          <article class="program-card program-card-interactive overflow-hidden flex flex-col" data-reveal data-reveal-delay="160">
+            <div class="relative aspect-[4/3] bg-surface-subtle">
+              <div class="program-card-media w-full h-full overflow-hidden">
+                <img
+                  src="public/images/modalidade-pilates.jpg"
+                  alt="Sessão de Pilates acompanhada por instrutora em estúdio claro"
+                  width="800"
+                  height="600"
+                  loading="lazy"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <span class="program-card-badge absolute -bottom-6 left-1/2 -translate-x-1/2 w-12 h-12 rounded-full bg-brand-cyan text-white border-4 border-white shadow-md flex items-center justify-center" aria-hidden="true">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c2.5 3 4 5.5 4 8a4 4 0 11-8 0c0-2.5 1.5-5 4-8z"/>
+                </svg>
+              </span>
+            </div>
+            <div class="pt-10 pb-6 px-6 text-center flex flex-col flex-1">
+              <h3 class="font-display font-bold uppercase tracking-wide text-lg text-ink-primary mb-2">Pilates</h3>
+              <p class="text-sm text-ink-secondary leading-relaxed mb-6 flex-1">
+                Trabalho focado em postura, flexibilidade, respiração e fortalecimento do core. Excelente para reduzir tensões e cuidar da saúde mental.
+              </p>
+              <a
+                href="https://wa.me/5532999999999?text=Ol%C3%A1!%20Quero%20agendar%20uma%20aula%20experimental%20de%20Pilates."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="card-link-arrow inline-flex items-center justify-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-brand-cyan hover:text-brand-cyan-hover"
+              >
+                Conhecer <span class="arrow-glyph" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 4: Nutricionista -->
+          <article class="program-card program-card-interactive overflow-hidden flex flex-col" data-reveal data-reveal-delay="240">
+            <div class="relative aspect-[4/3] bg-brand-cyan-soft flex flex-col items-center justify-center p-6">
+              <span class="font-display font-bold text-xs uppercase tracking-[0.2em] text-brand-cyan/80">Cuidado Integrado</span>
+              <span class="font-display font-bold text-2xl text-ink-primary mt-1">Treino + Nutrição</span>
+              <span class="program-card-badge absolute -bottom-6 left-1/2 -translate-x-1/2 w-12 h-12 rounded-full bg-brand-orange text-ink-primary border-4 border-white shadow-md flex items-center justify-center" aria-hidden="true">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 20c4.5 0 8-3.5 8-8 0-4-3.5-8-8-8-4.5 0-8 4-8 8 0 4.5 3.5 8 8 8zm0-12v8m-4-4h8"/>
+                </svg>
+              </span>
+            </div>
+            <div class="pt-10 pb-6 px-6 text-center flex flex-col flex-1">
+              <h3 class="font-display font-bold uppercase tracking-wide text-lg text-ink-primary mb-2">Nutricionista</h3>
+              <p class="text-sm text-ink-secondary leading-relaxed mb-6 flex-1">
+                Acompanhamento nutricional para alinhar sua alimentação aos seus objetivos reais — sem dietas malucas. Resultado consistente com comida de verdade.
+              </p>
+              <a
+                href="https://wa.me/5532999999999?text=Ol%C3%A1!%20Gostaria%20de%20saber%20sobre%20o%20acompanhamento%20com%20Nutricionista."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="card-link-arrow inline-flex items-center justify-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-brand-orange-text hover:text-brand-cyan"
+              >
+                Conhecer <span class="arrow-glyph" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3.5 AGENDA DE AULAS E HORÁRIO DE FUNCIONAMENTO
+    ========================================================== -->
+    <section id="agenda" class="py-16 lg:py-24 bg-white border-t border-slate-200">
+      <div class="max-w-site mx-auto px-6" data-reveal>
+        <!-- Header + Operating Hours Summary -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+          <div>
+            <div class="flex items-center gap-3 mb-2">
+              <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-cyan">Agenda Semanal</span>
+              <span class="h-[1px] w-12 bg-brand-cyan/40" aria-hidden="true"></span>
+            </div>
+            <h2 class="font-display font-bold text-[clamp(1.85rem,3.2vw,2.5rem)] leading-tight text-ink-primary">
+              Horários de Aulas e Funcionamento
+            </h2>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5" aria-label="Horário de funcionamento da academia">
+            <div class="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-surface-primary px-3.5 py-2 text-xs">
+              <span class="w-2 h-2 rounded-full bg-brand-cyan shrink-0" aria-hidden="true"></span>
+              <span class="font-semibold text-ink-secondary">Seg a Sex:</span>
+              <span class="font-display font-bold text-ink-primary">06:00 às 22:00</span>
+            </div>
+            <div class="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-surface-primary px-3.5 py-2 text-xs">
+              <span class="w-2 h-2 rounded-full bg-brand-orange shrink-0" aria-hidden="true"></span>
+              <span class="font-semibold text-ink-secondary">Sábado:</span>
+              <span class="font-display font-bold text-ink-primary">09:00 às 14:00</span>
+            </div>
+            <div class="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-surface-subtle px-3.5 py-2 text-xs text-ink-muted">
+              <span class="font-semibold">Domingo:</span>
+              <span>Fechado</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Google Calendar-Style Interactive Shell -->
+        <div class="gcal-shell rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+          <!-- Top Toolbar -->
+          <div class="gcal-topbar flex flex-col md:flex-row md:items-center justify-between gap-3 px-4 sm:px-5 py-3.5 border-b border-slate-200 bg-surface-primary/80">
+            <div class="flex flex-wrap items-center gap-3">
+              <p id="schedule-summary" class="text-xs sm:text-sm font-medium text-ink-primary" aria-live="polite">
+                Clique em uma atividade, período ou dia para destacar os horários.
+              </p>
+              <button
+                id="schedule-clear-btn"
+                type="button"
+                class="hidden text-xs font-bold uppercase tracking-[0.12em] text-brand-cyan hover:text-brand-cyan-hover underline underline-offset-4 transition-colors"
+              >
+                Limpar filtros
+              </button>
+            </div>
+
+            <!-- Segmented Period Switcher -->
+            <div class="gcal-segmented inline-flex items-center rounded-lg border border-slate-200 bg-white p-1 self-start md:self-auto" role="group" aria-label="Selecionar período">
+              <button type="button" class="gcal-period-tab is-active" data-period="all" aria-pressed="true">Dia Todo</button>
+              <button type="button" class="gcal-period-tab" data-period="manha" aria-pressed="false">Manhã</button>
+              <button type="button" class="gcal-period-tab" data-period="tarde" aria-pressed="false">Tarde</button>
+              <button type="button" class="gcal-period-tab" data-period="noite" aria-pressed="false">Noite</button>
+            </div>
+          </div>
+
+          <!-- Two-Column Workspace -->
+          <div class="gcal-workspace flex flex-col lg:flex-row">
+            <!-- Left Sidebar: CTA + Days + Periods + Activities -->
+            <aside class="gcal-sidebar w-full lg:w-[260px] shrink-0 border-b lg:border-b-0 lg:border-r border-slate-200 bg-surface-primary/70 p-4 space-y-5" aria-label="Controles da agenda">
+              <!-- Primary Action Button (matching CREATE in reference) -->
+              <a
+                id="schedule-wa-cta"
+                href="https://wa.me/5532999999999?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20aula%20experimental%20na%20Performance%20Academia."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-primary w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-xs"
+              >
+                Agendar Aula <span aria-hidden="true">→</span>
+              </a>
+
+              <!-- Dias da Semana (Mini Picker) -->
+              <div class="gcal-sidebar-section">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-[0.68rem] font-bold uppercase tracking-[0.16em] text-ink-muted">Dias da semana</span>
+                  <button type="button" class="gcal-mini-reset text-[0.68rem] font-bold uppercase tracking-[0.1em] text-brand-cyan hover:text-brand-cyan-hover" data-filter-day="all">
+                    Todos
+                  </button>
+                </div>
+                <div class="gcal-mini-days grid grid-cols-7 gap-1" role="group" aria-label="Filtrar por dia da semana">
+                  <button type="button" class="gcal-day-chip" data-filter-day="seg" aria-pressed="false">Seg</button>
+                  <button type="button" class="gcal-day-chip" data-filter-day="ter" aria-pressed="false">Ter</button>
+                  <button type="button" class="gcal-day-chip" data-filter-day="qua" aria-pressed="false">Qua</button>
+                  <button type="button" class="gcal-day-chip" data-filter-day="qui" aria-pressed="false">Qui</button>
+                  <button type="button" class="gcal-day-chip" data-filter-day="sex" aria-pressed="false">Sex</button>
+                  <button type="button" class="gcal-day-chip" data-filter-day="sab" aria-pressed="false">Sáb</button>
+                  <span class="gcal-day-chip is-closed" title="Fechado aos domingos" aria-label="Domingo fechado">Dom</span>
+                </div>
+              </div>
+
+              <!-- Períodos -->
+              <div class="gcal-sidebar-section">
+                <span class="block text-[0.68rem] font-bold uppercase tracking-[0.16em] text-ink-muted mb-2">Períodos</span>
+                <div class="space-y-1" role="group" aria-label="Filtrar por período do dia">
+                  <button type="button" class="gcal-period-item is-active" data-period="all" aria-pressed="true">
+                    <span>Dia Todo</span>
+                    <span class="gcal-period-range">06h – 22h</span>
+                  </button>
+                  <button type="button" class="gcal-period-item" data-period="manha" aria-pressed="false">
+                    <span>Manhã</span>
+                    <span class="gcal-period-range">06h – 12h</span>
+                  </button>
+                  <button type="button" class="gcal-period-item" data-period="tarde" aria-pressed="false">
+                    <span>Tarde</span>
+                    <span class="gcal-period-range">12h – 18h</span>
+                  </button>
+                  <button type="button" class="gcal-period-item" data-period="noite" aria-pressed="false">
+                    <span>Noite</span>
+                    <span class="gcal-period-range">18h – 22h</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Atividades (Colored Checkboxes) -->
+              <div class="gcal-sidebar-section">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-[0.68rem] font-bold uppercase tracking-[0.16em] text-ink-muted">Atividades</span>
+                  <button id="schedule-all-activities-btn" type="button" class="gcal-mini-reset text-[0.68rem] font-bold uppercase tracking-[0.1em] text-brand-cyan hover:text-brand-cyan-hover">
+                    Todas
+                  </button>
+                </div>
+                <div class="space-y-1" role="group" aria-label="Filtrar por atividade">
+                  <button type="button" class="gcal-activity-item is-checked" data-filter-activity="musculacao" style="--act-color: var(--cat-musculacao);" aria-pressed="true">
+                    <span class="gcal-checkbox" aria-hidden="true">
+                      <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M2.5 6.2L5 8.7L9.5 3.5"/></svg>
+                    </span>
+                    <span class="gcal-activity-label">Musculação</span>
+                  </button>
+                  <button type="button" class="gcal-activity-item is-checked" data-filter-activity="funcional" style="--act-color: var(--cat-funcional);" aria-pressed="true">
+                    <span class="gcal-checkbox" aria-hidden="true">
+                      <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M2.5 6.2L5 8.7L9.5 3.5"/></svg>
+                    </span>
+                    <span class="gcal-activity-label">Treino Funcional</span>
+                  </button>
+                  <button type="button" class="gcal-activity-item is-checked" data-filter-activity="pilates" style="--act-color: var(--cat-pilates);" aria-pressed="true">
+                    <span class="gcal-checkbox" aria-hidden="true">
+                      <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M2.5 6.2L5 8.7L9.5 3.5"/></svg>
+                    </span>
+                    <span class="gcal-activity-label">Pilates Solo</span>
+                  </button>
+                  <button type="button" class="gcal-activity-item is-checked" data-filter-activity="spinning" style="--act-color: var(--cat-spinning);" aria-pressed="true">
+                    <span class="gcal-checkbox" aria-hidden="true">
+                      <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M2.5 6.2L5 8.7L9.5 3.5"/></svg>
+                    </span>
+                    <span class="gcal-activity-label">Bike Indoor</span>
+                  </button>
+                  <button type="button" class="gcal-activity-item is-checked" data-filter-activity="fitdance" style="--act-color: var(--cat-fitdance);" aria-pressed="true">
+                    <span class="gcal-checkbox" aria-hidden="true">
+                      <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M2.5 6.2L5 8.7L9.5 3.5"/></svg>
+                    </span>
+                    <span class="gcal-activity-label">FitDance</span>
+                  </button>
+                  <button type="button" class="gcal-activity-item is-checked" data-filter-activity="lutas" style="--act-color: var(--cat-lutas);" aria-pressed="true">
+                    <span class="gcal-checkbox" aria-hidden="true">
+                      <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M2.5 6.2L5 8.7L9.5 3.5"/></svg>
+                    </span>
+                    <span class="gcal-activity-label">Muay Thai / Boxe</span>
+                  </button>
+                  <button type="button" class="gcal-activity-item is-checked" data-filter-activity="alongamento" style="--act-color: var(--cat-alongamento);" aria-pressed="true">
+                    <span class="gcal-checkbox" aria-hidden="true">
+                      <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M2.5 6.2L5 8.7L9.5 3.5"/></svg>
+                    </span>
+                    <span class="gcal-activity-label">Alongamento &amp; Core</span>
+                  </button>
+                </div>
+              </div>
+            </aside>
+
+            <!-- Right Main Calendar Panel -->
+            <div class="gcal-main flex-1 min-w-0 bg-white">
+              <div class="gcal-scroll-x overflow-x-auto">
+                <div class="gcal-board min-w-[680px]">
+                  <!-- Day Column Headers -->
+                  <div class="gcal-day-headers">
+                    <div class="gcal-gutter-head">
+                      <span class="block text-[0.62rem] font-bold uppercase tracking-[0.14em] text-ink-muted">Horário</span>
+                      <span class="block text-[0.58rem] text-ink-muted/80">GMT-3</span>
+                    </div>
+                    <button type="button" class="gcal-col-header" data-col-day="seg" aria-pressed="false">
+                      <span class="block font-display font-bold text-xs uppercase tracking-wider">Seg</span>
+                      <span class="block text-[0.65rem] text-ink-muted font-medium">06h–22h</span>
+                    </button>
+                    <button type="button" class="gcal-col-header" data-col-day="ter" aria-pressed="false">
+                      <span class="block font-display font-bold text-xs uppercase tracking-wider">Ter</span>
+                      <span class="block text-[0.65rem] text-ink-muted font-medium">06h–22h</span>
+                    </button>
+                    <button type="button" class="gcal-col-header" data-col-day="qua" aria-pressed="false">
+                      <span class="block font-display font-bold text-xs uppercase tracking-wider">Qua</span>
+                      <span class="block text-[0.65rem] text-ink-muted font-medium">06h–22h</span>
+                    </button>
+                    <button type="button" class="gcal-col-header" data-col-day="qui" aria-pressed="false">
+                      <span class="block font-display font-bold text-xs uppercase tracking-wider">Qui</span>
+                      <span class="block text-[0.65rem] text-ink-muted font-medium">06h–22h</span>
+                    </button>
+                    <button type="button" class="gcal-col-header" data-col-day="sex" aria-pressed="false">
+                      <span class="block font-display font-bold text-xs uppercase tracking-wider">Sex</span>
+                      <span class="block text-[0.65rem] text-ink-muted font-medium">06h–22h</span>
+                    </button>
+                    <button type="button" class="gcal-col-header" data-col-day="sab" aria-pressed="false">
+                      <span class="block font-display font-bold text-xs uppercase tracking-wider">Sáb</span>
+                      <span class="block text-[0.65rem] text-brand-orange-text font-semibold">09h–14h</span>
+                    </button>
+                  </div>
+
+                  <!-- All-Day Musculação Row -->
+                  <div class="gcal-allday-row">
+                    <div class="gcal-allday-gutter">Integral</div>
+                    <button
+                      type="button"
+                      class="gcal-allday-event gcal-allday-weekdays"
+                      data-activity="musculacao"
+                      data-days="seg,ter,qua,qui,sex"
+                      aria-pressed="false"
+                    >
+                      Musculação • Livre 06:00 – 22:00
+                    </button>
+                    <button
+                      type="button"
+                      class="gcal-allday-event gcal-allday-sat"
+                      data-activity="musculacao"
+                      data-days="sab"
+                      aria-pressed="false"
+                    >
+                      Musculação • 09:00 – 14:00
+                    </button>
+                  </div>
+
+                  <!-- Scrollable Hourly Time-Grid (06:00 -> 22:00) -->
+                  <div id="gcal-grid-viewport" class="gcal-grid-viewport">
+                    <div id="gcal-timeline" class="gcal-timeline">
+                      <div id="gcal-time-axis" class="gcal-time-axis" aria-hidden="true"></div>
+                      <div class="gcal-day-col" data-day="seg"></div>
+                      <div class="gcal-day-col" data-day="ter"></div>
+                      <div class="gcal-day-col" data-day="qua"></div>
+                      <div class="gcal-day-col" data-day="qui"></div>
+                      <div class="gcal-day-col" data-day="sex"></div>
+                      <div class="gcal-day-col" data-day="sab"></div>
+                      <div id="gcal-now-line" class="gcal-now-line hidden" aria-hidden="true"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. BANNER DARK FULL-BLEED ("BUILD A BODY. CREATE A LIFE.")
+    ========================================================== -->
+    <section id="diferenciais" class="relative overflow-hidden bg-surface-dark text-white py-20 lg:py-28">
+      <!-- Background Image -->
+      <img
+        src="public/images/infra-musculacao.jpg"
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        class="absolute inset-0 w-full h-full object-cover opacity-35"
+      />
+      <div class="banner-dark-scrim absolute inset-0" aria-hidden="true"></div>
+
+      <div class="relative z-10 max-w-site mx-auto px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <!-- Left: Stacked Statement + CTA -->
+          <div class="lg:col-span-6">
+            <p class="italic text-brand-orange font-medium text-base sm:text-lg mb-3">
+              Cansou de pagar academia para esperar na fila do aparelho?
+            </p>
+            <h2 class="font-display font-bold uppercase text-[clamp(2.4rem,5vw,3.75rem)] leading-[0.98] tracking-[-0.02em] text-white mb-4">
+              CONSTRUA FORÇA.<br />
+              <span class="text-brand-orange">CUIDE DA SAÚDE.</span>
+            </h2>
+            <p class="text-slate-300 text-base sm:text-lg max-w-[46ch] mb-8">
+              Uma academia com estrutura completa e atendimento personalizado em Juiz de Fora — sem o barulho e a superlotação das grandes redes.
+            </p>
+            <a
+              href="https://wa.me/5532999999999?text=Ol%C3%A1!%20Quero%20agendar%20minha%20aula%20experimental%20na%20Performance%20Academia."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary inline-flex items-center justify-center gap-3 px-7 py-4 text-xs sm:text-sm"
+            >
+              Agendar Minha Aula
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <!-- Right: 3 Pillars with Thin Circular Icons (Estilo referência) -->
+          <div class="lg:col-span-6 lg:pl-8 space-y-4">
+            <div class="pillar-item flex items-start gap-4" data-reveal data-reveal-delay="0">
+              <span class="pillar-icon w-12 h-12 rounded-full border border-white/30 bg-white/5 flex items-center justify-center shrink-0 text-brand-orange" aria-hidden="true">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                </svg>
+              </span>
+              <div>
+                <h3 class="font-display font-bold uppercase tracking-wider text-sm sm:text-base text-white">
+                  Atendimento Próximo e Sem Filas
+                </h3>
+                <p class="text-sm text-slate-300 mt-1">
+                  Professores presentes no salão corrigindo postura e ajustando o treino para o seu ritmo, em espaço organizado.
+                </p>
+              </div>
+            </div>
+
+            <div class="pillar-item flex items-start gap-4" data-reveal data-reveal-delay="90">
+              <span class="pillar-icon w-12 h-12 rounded-full border border-white/30 bg-white/5 flex items-center justify-center shrink-0 text-brand-orange" aria-hidden="true">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                </svg>
+              </span>
+              <div>
+                <h3 class="font-display font-bold uppercase tracking-wider text-sm sm:text-base text-white">
+                  Resultados Reais e Duradouros
+                </h3>
+                <p class="text-sm text-slate-300 mt-1">
+                  Musculação, aulas coletivas, pilates e nutricionista integrados para emagrecimento, hipertrofia e bem-estar.
+                </p>
+              </div>
+            </div>
+
+            <div class="pillar-item flex items-start gap-4" data-reveal data-reveal-delay="180">
+              <span class="pillar-icon w-12 h-12 rounded-full border border-white/30 bg-white/5 flex items-center justify-center shrink-0 text-brand-orange" aria-hidden="true">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                </svg>
+              </span>
+              <div>
+                <h3 class="font-display font-bold uppercase tracking-wider text-sm sm:text-base text-white">
+                  Acolhimento em Cada Etapa
+                </h3>
+                <p class="text-sm text-slate-300 mt-1">
+                  Ideal para quem está recomeçando ou busca um ambiente respeitoso, com horários flexíveis em Juiz de Fora – MG.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. COMO FUNCIONA (3 Passos) + FAQ EDITORIAL
+    ========================================================== -->
+    <section id="como-funciona" class="py-16 lg:py-24 bg-white border-b border-slate-200">
+      <div class="max-w-site mx-auto px-6">
+        <div class="max-w-2xl mb-12">
+          <div class="flex items-center gap-3 mb-2">
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-cyan">Passo a Passo</span>
+            <span class="h-[1px] w-12 bg-brand-cyan/40" aria-hidden="true"></span>
+          </div>
+          <h2 class="font-display font-bold text-[clamp(1.85rem,3.2vw,2.5rem)] leading-tight text-ink-primary mb-3">
+            Venha sentir o ambiente antes de se matricular
+          </h2>
+          <p class="text-base text-ink-secondary">
+            Nada melhor do que conhecer o espaço pessoalmente. Em três passos simples, você agenda sua visita.
+          </p>
+        </div>
+
+        <div id="steps-grid" class="steps-grid relative grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="steps-connector hidden md:block" aria-hidden="true"></div>
+          <div class="program-card step-card relative z-10 p-7" data-reveal data-reveal-delay="0">
+            <span class="step-number font-display font-bold text-3xl text-brand-cyan/35 block mb-3">01</span>
+            <h3 class="font-display font-bold uppercase text-lg text-ink-primary mb-2">Chame no WhatsApp</h3>
+            <p class="text-sm text-ink-secondary leading-relaxed">
+              Clique no botão e conte rapidamente qual é o seu objetivo (saúde, emagrecimento, força ou pilates).
+            </p>
+          </div>
+
+          <div class="program-card step-card relative z-10 p-7" data-reveal data-reveal-delay="120">
+            <span class="step-number font-display font-bold text-3xl text-brand-cyan/35 block mb-3">02</span>
+            <h3 class="font-display font-bold uppercase text-lg text-ink-primary mb-2">Escolha o melhor horário</h3>
+            <p class="text-sm text-ink-secondary leading-relaxed">
+              Nossa equipe combina com você o dia e o horário que melhor encaixam na sua agenda.
+            </p>
+          </div>
+
+          <div class="program-card step-card relative z-10 p-7" data-reveal data-reveal-delay="240">
+            <span class="step-number font-display font-bold text-3xl text-brand-cyan/35 block mb-3">03</span>
+            <h3 class="font-display font-bold uppercase text-lg text-ink-primary mb-2">Faça sua aula experimental</h3>
+            <p class="text-sm text-ink-secondary leading-relaxed">
+              Conheça nossa estrutura, teste os equipamentos, converse com os professores e veja na prática se a Performance é o lugar certo para você.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="duvidas" class="py-16 lg:py-24 bg-surface-primary">
+      <div class="max-w-site mx-auto px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <div class="lg:col-span-4">
+            <div class="flex items-center gap-3 mb-2">
+              <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-cyan">Dúvidas Frequentes</span>
+              <span class="h-[1px] w-10 bg-brand-cyan/40" aria-hidden="true"></span>
+            </div>
+            <h2 class="font-display font-bold text-[clamp(1.75rem,3vw,2.25rem)] leading-tight text-ink-primary mb-4">
+              Tudo o que você precisa saber antes de vir treinar
+            </h2>
+            <p class="text-sm text-ink-secondary mb-6">
+              Ainda ficou com alguma dúvida? Nossa equipe responde rapidinho pelo WhatsApp.
+            </p>
+            <a
+              href="https://wa.me/5532999999999?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20a%20Performance%20Academia."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-cyan inline-flex items-center gap-2 px-5 py-3 text-xs"
+            >
+              Falar no WhatsApp <span aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <div class="lg:col-span-8 space-y-3">
+            <!-- FAQ 1 -->
+            <div class="faq-item program-card overflow-hidden" data-open="true">
+              <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 px-6 py-5 text-left font-semibold text-ink-primary hover:text-brand-cyan transition-colors" aria-expanded="true">
+                <span>Nunca treinei ou estou parado(a) há muito tempo. A Performance é para mim?</span>
+                <span class="faq-icon text-brand-cyan shrink-0" aria-hidden="true">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"/></svg>
+                </span>
+              </button>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">
+                  <p class="px-6 pb-5 text-sm text-ink-secondary leading-relaxed">
+                    Sim. Boa parte dos nossos alunos chegou exatamente assim. Nossos professores montam e acompanham seu início passo a passo, respeitando seus limites e garantindo que você execute cada movimento com segurança.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ 2 -->
+            <div class="faq-item program-card overflow-hidden" data-open="false">
+              <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 px-6 py-5 text-left font-semibold text-ink-primary hover:text-brand-cyan transition-colors" aria-expanded="false">
+                <span>Como funciona a aula experimental?</span>
+                <span class="faq-icon text-brand-cyan shrink-0" aria-hidden="true">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"/></svg>
+                </span>
+              </button>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">
+                  <p class="px-6 pb-5 text-sm text-ink-secondary leading-relaxed">
+                    Você agenda um horário pelo WhatsApp, vem até a academia conhecer o espaço, os equipamentos e a equipe, e faz um treino experimental sem compromisso.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ 3 -->
+            <div class="faq-item program-card overflow-hidden" data-open="false">
+              <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 px-6 py-5 text-left font-semibold text-ink-primary hover:text-brand-cyan transition-colors" aria-expanded="false">
+                <span>A academia fica muito cheia nos horários de pico?</span>
+                <span class="faq-icon text-brand-cyan shrink-0" aria-hidden="true">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"/></svg>
+                </span>
+              </button>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">
+                  <p class="px-6 pb-5 text-sm text-ink-secondary leading-relaxed">
+                    Trabalhamos com foco em atendimento próximo e conforto para cada aluno, oferecendo um ambiente muito mais organizado e exclusivo do que as grandes redes, além de horários flexíveis para você escolher o melhor momento do seu dia.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ 4 -->
+            <div class="faq-item program-card overflow-hidden" data-open="false">
+              <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 px-6 py-5 text-left font-semibold text-ink-primary hover:text-brand-cyan transition-colors" aria-expanded="false">
+                <span>Posso combinar Musculação com Pilates ou Aulas Coletivas?</span>
+                <span class="faq-icon text-brand-cyan shrink-0" aria-hidden="true">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"/></svg>
+                </span>
+              </button>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">
+                  <p class="px-6 pb-5 text-sm text-ink-secondary leading-relaxed">
+                    Sim! Podemos orientar a melhor combinação de modalidades para o seu objetivo — seja emagrecimento, hipertrofia, postura ou qualidade de vida.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ 5 -->
+            <div class="faq-item program-card overflow-hidden" data-open="false">
+              <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 px-6 py-5 text-left font-semibold text-ink-primary hover:text-brand-cyan transition-colors" aria-expanded="false">
+                <span>O acompanhamento com nutricionista já está disponível na academia?</span>
+                <span class="faq-icon text-brand-cyan shrink-0" aria-hidden="true">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"/></svg>
+                </span>
+              </button>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">
+                  <p class="px-6 pb-5 text-sm text-ink-secondary leading-relaxed">
+                    Sim, contamos com nutricionista para integrar sua alimentação à sua rotina de treinos. Durante sua visita ou pelo WhatsApp, explicamos como agendar sua consulta.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       6. RODAPÉ EDITORIAL EM 3 COLUNAS (Estilo referência)
+  ========================================================== -->
+  <footer class="bg-surface-dark text-slate-300 border-t border-slate-800 py-12">
+    <div class="max-w-site mx-auto px-6">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center pb-8 border-b border-slate-800">
+        <!-- Col 1: Info -->
+        <div>
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-10 h-10 rounded-lg bg-white p-1 flex items-center justify-center shrink-0">
+              <img src="public/images/logo-performance.png" alt="Logotipo Performance Academia" width="36" height="36" class="w-full h-full object-contain" />
+            </span>
+            <div>
+              <p class="text-xs font-bold uppercase tracking-[0.2em] text-white">Performance Academia</p>
+              <p class="text-xs text-slate-400">Juiz de Fora, Minas Gerais</p>
+            </div>
+          </div>
+          <p class="text-xs text-slate-400 mt-1">[PLACEHOLDER: Endereço completo e bairro]</p>
+          <p class="text-xs text-slate-400 mt-0.5">[PLACEHOLDER: Dias e horários de funcionamento]</p>
+          <a
+            href="https://www.instagram.com/performancejfcaf/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 text-xs font-semibold text-brand-cyan-bright hover:text-brand-orange transition-colors mt-3"
+          >
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+            @performancejfcaf
+          </a>
+        </div>
+
+        <!-- Col 2: Statement Quote (como na referência) -->
+        <div class="md:border-x md:border-slate-800 md:px-8 text-left md:text-center">
+          <p class="font-display font-bold uppercase text-sm sm:text-base tracking-wide text-white leading-snug">
+            “O projeto mais importante em que você vai trabalhar é a <span class="text-brand-orange">sua saúde</span>.”
+          </p>
+        </div>
+
+        <!-- Col 3: Direct WhatsApp CTA -->
+        <div class="md:text-right">
+          <p class="text-xs font-bold uppercase tracking-[0.18em] text-slate-400 mb-3">Comece hoje mesmo</p>
+          <a
+            href="https://wa.me/5532999999999?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20aula%20experimental%20na%20Performance%20Academia."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary inline-flex items-center justify-center gap-2 px-5 py-3 text-xs"
+          >
+            Agendar no WhatsApp <span aria-hidden="true">→</span>
+          </a>
+          <p class="text-xs text-slate-400 mt-2">[PLACEHOLDER: (32) 9XXXX-XXXX]</p>
+        </div>
+      </div>
+
+      <div class="pt-6 text-xs text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-2">
+        <p>© 2026 Performance Academia. Todos os direitos reservados.</p>
+        <p>Juiz de Fora • MG</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botão Flutuante Discreto de WhatsApp (aparece após o Hero) -->
+  <a
+    id="floating-whatsapp"
+    href="https://wa.me/5532999999999?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20aula%20experimental%20na%20Performance%20Academia."
+    target="_blank"
+    rel="noopener noreferrer"
+    class="floating-wa"
+    aria-label="Agendar aula experimental pelo WhatsApp"
+  >
+    <span class="floating-wa-tooltip" aria-hidden="true">Agendar aula experimental</span>
+    <span class="floating-wa-btn" aria-hidden="true">
+      <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.6 5.95L0 24l6.3-1.65a11.88 11.88 0 005.76 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zm-8.46 18.33h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.85 9.85 0 01-1.52-5.26c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 012.9 7c0 5.46-4.45 9.89-9.91 9.89zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/>
+      </svg>
+    </span>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>

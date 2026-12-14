@@ -1,0 +1,1277 @@
+:root {
+  /* Brand Tokens (Performance Academia — Logotipo Oficial) */
+  --brand-cyan: #00839B;
+  --brand-cyan-hover: #006B7F;
+  --brand-cyan-bright: #00B4D8;
+  --brand-cyan-soft: #E6F7FA;
+  --brand-orange: #FF6B00;
+  --brand-orange-hover: #E55A00;
+  --brand-orange-text: #C2410C;
+
+  /* Surfaces & Text */
+  --bg-primary: #F8FAFC;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F1F5F9;
+  --bg-dark: #0F1419;
+  --bg-dark-card: #182028;
+  --text-primary: #0F1419;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+  --border-default: #E2E8F0;
+
+  /* Typography */
+  --font-display: 'Chakra Petch', sans-serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+
+  /* Agenda Categories */
+  --cat-musculacao: #00839B;
+  --cat-funcional: #FF6B00;
+  --cat-pilates: #0891B2;
+  --cat-spinning: #D97706;
+  --cat-fitdance: #C026D3;
+  --cat-lutas: #334155;
+  --cat-alongamento: #16A34A;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+}
+
+/* Header + Barra de Progresso + Compactação no Scroll */
+.topbar {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.topbar.is-scrolled {
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 8px 24px -12px rgba(15, 20, 25, 0.14);
+}
+
+.topbar-inner {
+  transition: height 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.topbar.is-scrolled .topbar-inner {
+  height: 64px;
+}
+
+.scroll-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2.5px;
+  background: linear-gradient(90deg, var(--brand-cyan) 0%, var(--brand-cyan-bright) 55%, var(--brand-orange) 100%);
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+  z-index: 60;
+}
+
+/* Nav Links (Scroll Spy com sublinhado fluido) */
+.nav-link {
+  position: relative;
+  padding-bottom: 4px;
+  color: var(--text-secondary);
+  transition: color 0.2s ease;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background-color: var(--brand-cyan);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link:hover,
+.nav-link.is-active {
+  color: var(--text-primary);
+}
+
+.nav-link.is-active::after {
+  transform: scaleX(1);
+}
+
+/* Editorial Hero Background Scrim (Hero + Header = 100% Viewport) */
+.hero-editorial {
+  position: relative;
+  min-height: calc(100vh - 74px);
+  min-height: calc(100svh - 74px);
+  background-color: #0F1419;
+}
+
+/* Hero Clipe Cinematográfico em Frames (HD) */
+.hero-cinema {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background-color: #0F1419;
+}
+
+.hero-cinema-fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 58% 46%;
+}
+
+.hero-cinema-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.hero-cinema-canvas.is-ready {
+  opacity: 1;
+}
+
+.hero-cinema-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 64% 44%,
+    rgba(15, 20, 25, 0) 48%,
+    rgba(15, 20, 25, 0.28) 100%
+  );
+}
+
+.hero-scrim {
+  background: linear-gradient(
+    90deg,
+    rgba(248, 250, 252, 0.96) 0%,
+    rgba(248, 250, 252, 0.88) 38%,
+    rgba(248, 250, 252, 0.36) 64%,
+    rgba(248, 250, 252, 0.0) 100%
+  );
+}
+
+@media (max-width: 1023px) {
+  .hero-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(248, 250, 252, 0.92) 0%,
+      rgba(248, 250, 252, 0.88) 65%,
+      rgba(248, 250, 252, 0.78) 100%
+    );
+  }
+}
+
+/* Full-Bleed Dark Banner Scrim */
+.banner-dark-scrim {
+  background: linear-gradient(
+    90deg,
+    rgba(15, 20, 25, 0.92) 0%,
+    rgba(15, 20, 25, 0.80) 55%,
+    rgba(15, 20, 25, 0.65) 100%
+  );
+}
+
+/* Buttons (com sheen diagonal sutil e deslocamento da seta) */
+.btn-primary,
+.btn-cyan {
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, background-color 0.2s ease;
+}
+
+.btn-primary::after,
+.btn-cyan::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -65%;
+  width: 45%;
+  height: 200%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.32) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-22deg);
+  pointer-events: none;
+  transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-primary:hover::after,
+.btn-cyan:hover::after {
+  left: 130%;
+}
+
+.btn-primary span[aria-hidden="true"],
+.btn-cyan span[aria-hidden="true"] {
+  display: inline-block;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-primary:hover span[aria-hidden="true"],
+.btn-cyan:hover span[aria-hidden="true"] {
+  transform: translateX(4px);
+}
+
+.btn-primary {
+  background-color: var(--brand-orange);
+  color: #0F1419;
+}
+
+.btn-primary:hover {
+  background-color: var(--brand-orange-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px -6px rgba(255, 107, 0, 0.45);
+}
+
+.btn-cyan {
+  background-color: var(--brand-cyan);
+  color: #FFFFFF;
+}
+
+.btn-cyan:hover {
+  background-color: var(--brand-cyan-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px -6px rgba(0, 131, 155, 0.4);
+}
+
+/* Editorial Program Cards + Hover Cinematográfico */
+.program-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: 10px;
+  box-shadow: 0 4px 18px -4px rgba(15, 20, 25, 0.06);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.program-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(0, 131, 155, 0.35);
+  box-shadow: 0 16px 32px -10px rgba(15, 20, 25, 0.12);
+}
+
+.program-card-media img {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.program-card-interactive:hover .program-card-media img {
+  transform: scale(1.06);
+}
+
+.program-card-badge {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+}
+
+.program-card-interactive:hover .program-card-badge {
+  transform: translate(-50%, -3px) scale(1.05);
+  box-shadow: 0 10px 20px -6px rgba(15, 20, 25, 0.25);
+}
+
+.card-link-arrow .arrow-glyph {
+  display: inline-block;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.program-card-interactive:hover .card-link-arrow .arrow-glyph,
+.card-link-arrow:hover .arrow-glyph {
+  transform: translateX(4px);
+}
+
+/* Diferenciais — Pilares sobre fundo escuro */
+.pillar-item {
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background-color: rgba(255, 255, 255, 0.02);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.pillar-item:hover {
+  transform: translateX(4px);
+  background-color: rgba(255, 255, 255, 0.06);
+  border-color: rgba(0, 180, 216, 0.4);
+}
+
+.pillar-icon {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.pillar-item:hover .pillar-icon {
+  transform: scale(1.06);
+  border-color: var(--brand-orange);
+  background-color: rgba(255, 107, 0, 0.16);
+  color: #FF8533;
+}
+
+/* Como Funciona — Linha conectora animada */
+.steps-connector {
+  position: absolute;
+  top: 46px;
+  left: 16%;
+  right: 16%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--brand-cyan) 0%, var(--brand-cyan-bright) 55%, var(--brand-orange) 100%);
+  opacity: 0.35;
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+  pointer-events: none;
+}
+
+.steps-grid.is-inview .steps-connector {
+  transform: scaleX(1);
+}
+
+.step-card .step-number {
+  transition: color 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.step-card:hover .step-number {
+  color: var(--brand-cyan);
+  transform: translateX(2px);
+}
+
+/* Scroll Reveal (Stagger sutil com segurança sem JS) */
+.js-reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.js-reveal-ready [data-reveal].is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* FAQ Accordion + Destaque da Pergunta Aberta */
+.faq-item {
+  border-left: 3px solid transparent;
+}
+
+.faq-item[data-open="true"] {
+  border-left-color: var(--brand-cyan);
+  border-color: rgba(0, 131, 155, 0.28);
+  border-left-width: 3px;
+  background-color: #F8FDFF;
+  box-shadow: 0 10px 24px -10px rgba(0, 131, 155, 0.18);
+}
+
+.faq-answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.faq-item[data-open="true"] .faq-answer {
+  grid-template-rows: 1fr;
+}
+
+.faq-answer-inner {
+  overflow: hidden;
+}
+
+.faq-icon {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.faq-item[data-open="true"] .faq-icon {
+  transform: rotate(45deg);
+}
+
+/* Botão Flutuante Discreto de WhatsApp */
+.floating-wa {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 45;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px) scale(0.95);
+  transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.floating-wa.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+.floating-wa-tooltip {
+  background-color: var(--bg-dark);
+  color: #FFFFFF;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 8px 12px;
+  border-radius: 8px;
+  box-shadow: 0 10px 24px -6px rgba(15, 20, 25, 0.35);
+  opacity: 0;
+  transform: translateX(8px);
+  pointer-events: none;
+  white-space: nowrap;
+  transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.floating-wa:hover .floating-wa-tooltip,
+.floating-wa:focus-visible .floating-wa-tooltip {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.floating-wa-btn {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  border-radius: 9999px;
+  background-color: #16A34A;
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 26px -6px rgba(22, 163, 74, 0.5);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, box-shadow 0.22s ease;
+}
+
+.floating-wa-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 2px solid rgba(22, 163, 74, 0.45);
+  animation: waPulse 3.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  pointer-events: none;
+}
+
+.floating-wa:hover .floating-wa-btn {
+  background-color: #15803D;
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 16px 30px -6px rgba(22, 163, 74, 0.55);
+}
+
+@keyframes waPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.36);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.36);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 639px) {
+  .floating-wa {
+    right: 16px;
+    bottom: 16px;
+  }
+
+  .floating-wa-tooltip {
+    display: none;
+  }
+}
+
+/* =========================================================
+   PRELOADER — BARRA OLÍMPICA (FORMATO DE DESENHO)
+========================================================= */
+body.preloader-active {
+  overflow: hidden;
+}
+
+.preloader-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: radial-gradient(circle at 50% 42%, #FFFFFF 0%, #F8FAFC 62%, #EEF2F6 100%);
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.45s ease;
+}
+
+.preloader-overlay.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.preloader-content {
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.preloader-overlay.is-hidden .preloader-content {
+  transform: translateY(-10px) scale(0.98);
+}
+
+.preloader-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.preloader-stage {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.barbell-svg {
+  width: 100%;
+  max-width: 540px;
+  height: auto;
+  overflow: visible;
+}
+
+.barbell-shadow {
+  transform-origin: 320px 176px;
+  transform: scaleX(0.68);
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), fill-opacity 0.42s ease;
+}
+
+.barbell-rig {
+  will-change: transform;
+}
+
+.barbell-rig.is-nudging {
+  animation: barbellSettle 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes barbellSettle {
+  0% {
+    transform: translateY(0);
+  }
+  45% {
+    transform: translateY(1.8px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* Anilhas deslizando de forma simples e fluida para dentro da barra */
+.plate {
+  opacity: 0;
+  will-change: transform, opacity;
+  transition:
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.22s ease-out;
+}
+
+.plate-left {
+  transform: translateX(-52px);
+}
+
+.plate-right {
+  transform: translateX(52px);
+}
+
+.plate.is-loaded {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Indicadores de peso (25kg → 2kg) */
+.preloader-weights {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.weight-pill {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  border: 1.5px solid #CBD5E1;
+  background-color: #FFFFFF;
+  color: #94A3B8;
+  transition:
+    background-color 0.28s ease,
+    border-color 0.28s ease,
+    color 0.28s ease,
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.weight-pill.is-active {
+  border-color: #0F1419;
+  transform: translateY(-1px);
+}
+
+.weight-pill[data-pill="25"].is-active {
+  background-color: #E53935;
+  color: #FFFFFF;
+}
+
+.weight-pill[data-pill="20"].is-active {
+  background-color: #00839B;
+  color: #FFFFFF;
+}
+
+.weight-pill[data-pill="15"].is-active {
+  background-color: #F4B400;
+  color: #0F1419;
+}
+
+.weight-pill[data-pill="10"].is-active {
+  background-color: #16A34A;
+  color: #FFFFFF;
+}
+
+.weight-pill[data-pill="5"].is-active {
+  background-color: #FFFFFF;
+  color: #0F1419;
+}
+
+.weight-pill[data-pill="2"].is-active {
+  background-color: #FF6B00;
+  color: #0F1419;
+}
+
+/* Linha de status e porcentagem */
+.preloader-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 300px;
+  padding-top: 2px;
+}
+
+.preloader-status-text {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  letter-spacing: 0.02em;
+}
+
+.preloader-percent {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* =========================================================
+   AGENDA INTERATIVA — FORMATO CALENDÁRIO SEMANAL
+========================================================= */
+.gcal-shell {
+  box-shadow: 0 12px 32px -12px rgba(15, 20, 25, 0.08);
+}
+
+/* Segmented Period Tabs (Topbar) */
+.gcal-period-tab {
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.gcal-period-tab:hover {
+  color: var(--text-primary);
+}
+
+.gcal-period-tab.is-active {
+  background-color: var(--bg-dark);
+  color: #FFFFFF;
+  box-shadow: 0 4px 10px -4px rgba(15, 20, 25, 0.35);
+}
+
+/* Sidebar: Mini Day Picker */
+.gcal-day-chip {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 6px 2px;
+  border-radius: 6px;
+  border: 1px solid var(--border-default);
+  background-color: #FFFFFF;
+  color: var(--text-secondary);
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.gcal-day-chip:hover:not(.is-closed) {
+  border-color: var(--brand-cyan);
+  color: var(--text-primary);
+}
+
+.gcal-day-chip.is-active {
+  background-color: var(--brand-cyan);
+  border-color: var(--brand-cyan);
+  color: #FFFFFF;
+  box-shadow: 0 4px 10px -4px rgba(0, 131, 155, 0.45);
+}
+
+.gcal-day-chip.is-closed {
+  background-color: var(--bg-subtle);
+  border-style: dashed;
+  color: var(--text-muted);
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Sidebar: Períodos */
+.gcal-period-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 10px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.gcal-period-item:hover {
+  background-color: rgba(0, 131, 155, 0.06);
+  color: var(--text-primary);
+}
+
+.gcal-period-item.is-active {
+  background-color: #FFFFFF;
+  border-color: rgba(0, 131, 155, 0.35);
+  color: var(--brand-cyan);
+  font-weight: 700;
+  box-shadow: 0 2px 8px -4px rgba(15, 20, 25, 0.12);
+}
+
+.gcal-period-range {
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.gcal-period-item.is-active .gcal-period-range {
+  color: var(--brand-cyan);
+}
+
+/* Sidebar: Atividades (Colored Checkboxes estilo Google Calendar) */
+.gcal-activity-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.18s ease, opacity 0.18s ease;
+}
+
+.gcal-activity-item:hover {
+  background-color: rgba(15, 20, 25, 0.04);
+}
+
+.gcal-checkbox {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  border: 1.8px solid var(--act-color, var(--brand-cyan));
+  background-color: #FFFFFF;
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.gcal-checkbox svg {
+  width: 11px;
+  height: 11px;
+  opacity: 0;
+  transform: scale(0.7);
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.gcal-activity-item.is-checked .gcal-checkbox {
+  background-color: var(--act-color, var(--brand-cyan));
+}
+
+.gcal-activity-item.is-checked .gcal-checkbox svg {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.gcal-activity-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  transition: color 0.18s ease;
+}
+
+.gcal-activity-item:not(.is-checked) .gcal-activity-label {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* Right Panel: 7-track CSS Grid */
+.gcal-day-headers,
+.gcal-allday-row,
+.gcal-timeline {
+  display: grid;
+  grid-template-columns: 64px repeat(6, minmax(0, 1fr));
+}
+
+.gcal-day-headers {
+  border-bottom: 1px solid var(--border-default);
+  background-color: var(--bg-primary);
+}
+
+.gcal-gutter-head {
+  padding: 10px 6px;
+  text-align: right;
+  border-right: 1px solid var(--border-default);
+}
+
+.gcal-col-header {
+  padding: 9px 6px;
+  text-align: center;
+  border-right: 1px solid var(--border-default);
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.gcal-col-header:last-child {
+  border-right: none;
+}
+
+.gcal-col-header:hover {
+  background-color: rgba(0, 131, 155, 0.06);
+}
+
+.gcal-col-header.is-day-active {
+  background-color: #E6F7FA;
+  color: var(--brand-cyan);
+  box-shadow: inset 0 -2px 0 var(--brand-cyan);
+}
+
+/* All-Day Musculação Row */
+.gcal-allday-row {
+  border-bottom: 1px solid var(--border-default);
+  background-color: #FFFFFF;
+  padding: 6px 0;
+  align-items: center;
+}
+
+.gcal-allday-gutter {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  text-align: right;
+  padding-right: 8px;
+  border-right: 1px solid var(--border-default);
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.gcal-allday-event {
+  margin: 0 5px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(0, 131, 155, 0.35);
+  border-left: 3.5px solid var(--cat-musculacao);
+  background-color: #E6F7FA;
+  color: #0F1419;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.2s ease, filter 0.2s ease, border-color 0.18s ease;
+}
+
+.gcal-allday-weekdays {
+  grid-column: 2 / 7;
+}
+
+.gcal-allday-sat {
+  grid-column: 7 / 8;
+  border-left-color: var(--brand-orange);
+  background-color: #FFF4EC;
+  border-color: rgba(255, 107, 0, 0.35);
+}
+
+.gcal-allday-event:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px -6px rgba(0, 131, 155, 0.28);
+}
+
+.gcal-allday-event.is-highlighted {
+  outline: 2px solid var(--cat-musculacao);
+  outline-offset: -1px;
+  box-shadow: 0 6px 16px -6px rgba(0, 131, 155, 0.35);
+}
+
+.gcal-allday-sat.is-highlighted {
+  outline-color: var(--brand-orange);
+}
+
+.gcal-allday-event.is-dimmed {
+  opacity: 0.24;
+  filter: saturate(0.2);
+}
+
+/* Scrollable Time-Grid */
+.gcal-grid-viewport {
+  max-height: 540px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #CBD5E1 transparent;
+}
+
+.gcal-grid-viewport::-webkit-scrollbar {
+  width: 7px;
+}
+
+.gcal-grid-viewport::-webkit-scrollbar-thumb {
+  background-color: #CBD5E1;
+  border-radius: 9999px;
+}
+
+.gcal-timeline {
+  --hour-h: 52px;
+  position: relative;
+  height: calc(16 * var(--hour-h));
+  background-color: #FFFFFF;
+}
+
+.gcal-time-axis {
+  position: relative;
+  border-right: 1px solid var(--border-default);
+  background-color: var(--bg-primary);
+}
+
+.gcal-hour-label {
+  position: absolute;
+  left: 0;
+  right: 8px;
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-align: right;
+  line-height: 1;
+  transform: translateY(-50%);
+}
+
+.gcal-hour-label.is-first {
+  transform: translateY(4px);
+}
+
+.gcal-day-col {
+  position: relative;
+  border-right: 1px solid var(--border-default);
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent calc(var(--hour-h) / 2 - 1px),
+      rgba(226, 232, 240, 0.45) calc(var(--hour-h) / 2 - 1px),
+      rgba(226, 232, 240, 0.45) calc(var(--hour-h) / 2),
+      transparent calc(var(--hour-h) / 2),
+      transparent calc(var(--hour-h) - 1px),
+      var(--border-default) calc(var(--hour-h) - 1px),
+      var(--border-default) var(--hour-h)
+    );
+  transition: background-color 0.22s ease;
+}
+
+.gcal-day-col:last-of-type {
+  border-right: none;
+}
+
+.gcal-day-col.is-day-col-active {
+  background-color: rgba(0, 131, 155, 0.05);
+}
+
+/* Period Highlight Band */
+.gcal-period-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  background-color: rgba(0, 131, 155, 0.06);
+  border-top: 1px dashed rgba(0, 131, 155, 0.3);
+  border-bottom: 1px dashed rgba(0, 131, 155, 0.3);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Saturday Closed Bands */
+.gcal-closed-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  text-align: center;
+  background: repeating-linear-gradient(
+    -45deg,
+    #F8FAFC,
+    #F8FAFC 6px,
+    #F1F5F9 6px,
+    #F1F5F9 12px
+  );
+  border-bottom: 1px solid var(--border-default);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.gcal-closed-band span {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.85);
+  padding: 3px 8px;
+  border-radius: 9999px;
+  border: 1px solid var(--border-default);
+}
+
+/* Calendar Event Blocks */
+.gcal-event {
+  --ev-color: var(--brand-cyan);
+  --ev-bg: #F0FAFC;
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  z-index: 4;
+  border-radius: 6px;
+  padding: 4px 7px;
+  border: 1px solid rgba(15, 20, 25, 0.08);
+  border-left: 3.5px solid var(--ev-color);
+  background-color: var(--ev-bg);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.22s ease,
+    filter 0.22s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.gcal-event[data-activity="funcional"] {
+  --ev-color: var(--cat-funcional);
+  --ev-bg: #FFF3EB;
+}
+
+.gcal-event[data-activity="pilates"] {
+  --ev-color: var(--cat-pilates);
+  --ev-bg: #ECFAFD;
+}
+
+.gcal-event[data-activity="spinning"] {
+  --ev-color: var(--cat-spinning);
+  --ev-bg: #FEF6E6;
+}
+
+.gcal-event[data-activity="fitdance"] {
+  --ev-color: var(--cat-fitdance);
+  --ev-bg: #FCF0FF;
+}
+
+.gcal-event[data-activity="lutas"] {
+  --ev-color: var(--cat-lutas);
+  --ev-bg: #F1F5F9;
+}
+
+.gcal-event[data-activity="alongamento"] {
+  --ev-color: var(--cat-alongamento);
+  --ev-bg: #ECFDF3;
+}
+
+.gcal-event-time {
+  font-size: 0.62rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.gcal-event-title {
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 1px;
+}
+
+.gcal-event:hover {
+  z-index: 7;
+  transform: translateY(-1px);
+  border-color: var(--ev-color);
+  box-shadow: 0 8px 18px -6px rgba(15, 20, 25, 0.22);
+}
+
+/* Highlight / Dim states */
+.gcal-timeline.has-filter .gcal-event.is-highlighted {
+  opacity: 1;
+  z-index: 6;
+  outline: 2px solid var(--ev-color);
+  outline-offset: -1px;
+  box-shadow: 0 8px 18px -6px rgba(15, 20, 25, 0.24);
+}
+
+.gcal-timeline.has-filter .gcal-event.is-focused {
+  z-index: 8;
+  box-shadow: 0 0 0 3px rgba(0, 131, 155, 0.25), 0 10px 22px -6px rgba(15, 20, 25, 0.28);
+}
+
+.gcal-timeline.has-filter .gcal-event.is-dimmed {
+  opacity: 0.2;
+  filter: saturate(0.2);
+}
+
+.gcal-timeline.has-filter .gcal-event.is-dimmed:hover {
+  opacity: 0.65;
+  filter: saturate(0.8);
+}
+
+/* Current Time Line */
+.gcal-now-line {
+  position: absolute;
+  left: 64px;
+  right: 0;
+  height: 2px;
+  background-color: var(--brand-orange);
+  z-index: 9;
+  pointer-events: none;
+}
+
+.gcal-now-line::before {
+  content: ;
+  position: absolute;
+  left: -4px;
+  top: -3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background-color: var(--brand-orange);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plate,
+  .barbell-shadow,
+  .preloader-overlay,
+  .preloader-content,
+  .weight-pill,
+  .topbar,
+  .topbar-inner,
+  .nav-link::after,
+  .btn-primary,
+  .btn-cyan,
+  .btn-primary::after,
+  .btn-cyan::after,
+  .program-card,
+  .program-card-media img,
+  .program-card-badge,
+  .pillar-item,
+  .pillar-icon,
+  .steps-connector,
+  .floating-wa,
+  .floating-wa-btn::before,
+  .gcal-event,
+  .gcal-allday-event,
+  .gcal-period-tab,
+  .gcal-day-chip,
+  .gcal-activity-item,
+  .gcal-period-item,
+  .gcal-checkbox,
+  .gcal-col-header,
+  .gcal-day-col,
+  .js-reveal-ready [data-reveal] {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .plate,
+  .js-reveal-ready [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .steps-connector {
+    transform: scaleX(1) !important;
+  }
+}
